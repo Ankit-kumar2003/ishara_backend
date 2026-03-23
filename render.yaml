@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: ishara-portfolio-api
+    env: python
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput"
+    startCommand: "gunicorn core.wsgi --bind 0.0.0.0:$PORT --workers 2 --timeout 120"
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: core.settings
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ishara-portfolio-db
+          property: connectionString
+
+databases:
+  - name: ishara-portfolio-db
+    databaseName: ishara_portfolio
+    user: ishara
